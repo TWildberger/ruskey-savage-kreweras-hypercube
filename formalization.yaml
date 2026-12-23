@@ -1,0 +1,122 @@
+version: v0.4
+project:
+  name: "The Ruskey-Savage Problem: Kreweras's Conjecture and Fink's Strong Perfect-Matching Hamiltonian Extension Theorem"
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of Jiří Fink's (2007) strong perfect-matching
+    Hamiltonian extension theorem (RuskeySavage.ruskey_savage.variants.perfect_complete) and its
+    resolution of Germain Kreweras's (1996) hypercube conjecture
+    (RuskeySavage.ruskey_savage.variants.perfect), matching google-deepmind/formal-conjectures
+    (commit e67fd72ee1f47cc0f1056536be90f642ba124d55) character for character. Proves for every
+    dimension n >= 2 both (1) ruskey_savage.variants.perfect_complete, asserting that every perfect
+    matching M of the complete graph (top : SimpleGraph (Fin n -> Bool)) extends to a Hamiltonian
+    cycle p whose non-M edges (p.edgeSet \ M.edgeSet) lie in SimpleGraph.hypercube n, and (2)
+    ruskey_savage.variants.perfect, asserting that every perfect matching M of SimpleGraph.hypercube n
+    extends to a Hamiltonian cycle of SimpleGraph.hypercube n. The proof constructs the cycle via
+    fixed-point-free involution pairing, coordinate splitting along a non-zero difference coordinate
+    of 0 and mu(0), alternating cycle splitting (splitAtCross), and segment block-substitution
+    (AltCycle.ofSegs), with 0 placeholders, 0 custom axioms, and 0 native_decide.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C45'
+  - '05C70'
+  - '68R10'
+  - '68V20'
+sources:
+- title: 'Perfect matchings extend to Hamilton cycles in hypercubes'
+  authors:
+  - Jiří Fink
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/j.jctb.2007.02.007
+  location: 'Journal of Combinatorial Theory, Series B 97 (2007), pp. 1074-1076, Theorem 1 and Corollary 2'
+  note: >-
+    Proves that for every n >= 2, every perfect matching of the complete graph K(Q_n) on the
+    vertices of the n-dimensional hypercube Q_n extends to a Hamiltonian cycle whose remaining
+    edges belong to E(Q_n), resolving Kreweras's (1996) conjecture for hypercube perfect matchings.
+- title: 'Matchings and Hamiltonian cycles on hypercubes'
+  authors:
+  - Germain Kreweras
+  type: paper
+  relationship: formalizes
+  id: https://www.openproblemgarden.org/op/matchings_extends_to_hamilton_cycles_in_hypercubes
+  location: 'Bulletin of the Institute of Combinatorics and its Applications 16 (1996), pp. 87-91'
+  note: >-
+    Conjectures that every perfect matching of the n-dimensional hypercube Q_n (n >= 2) extends to
+    a Hamiltonian cycle of Q_n (special case of the 1993 Ruskey-Savage matching-extension problem).
+- title: 'Hamilton cycles that extend transposition matchings in Cayley graphs of S_n'
+  authors:
+  - Frank Ruskey
+  - Carla Savage
+  type: paper
+  relationship: extends
+  id: https://doi.org/10.1137/0406012
+  location: 'SIAM Journal on Discrete Mathematics 6 (1993), pp. 152-166'
+  note: >-
+    Poses the general Ruskey-Savage problem asking whether every matching of Q_n (n >= 2) extends
+    to a Hamiltonian cycle of Q_n.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/e67fd72ee1f47cc0f1056536be90f642ba124d55
+  relationship: aligns_with
+  note: >-
+    Aligns verbatim with FormalConjectures/Other/RuskeySavage.lean and
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Hypercube.lean at
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of RuskeySavage.ruskey_savage.variants.perfect and
+    RuskeySavage.ruskey_savage.variants.perfect_complete over stock Mathlib v4.36.0 (0 placeholders,
+    0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier, and
+      external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character helper definition and theorem-signature parity with
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55,
+    zero constant-AST mismatch between Challenge and Solution, zero native_decide usage, and
+    standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: RuskeySavage
+  statements:
+  - source: "Kreweras (1996) conjecture / Fink (2007) Corollary 2: every perfect matching of Q_n (n >= 2) extends to a Hamiltonian cycle of Q_n"
+    lean: RuskeySavage.ruskey_savage.variants.perfect
+    module: Solution
+    status: proved
+    note: >-
+      Derived directly from ruskey_savage.variants.perfect_complete by lifting M : (hypercube n).Subgraph
+      to (top : SimpleGraph (Fin n -> Bool)).Subgraph and transferring the resulting Hamiltonian
+      cycle back to SimpleGraph.hypercube n via SimpleGraph.Walk.IsHamiltonianCycle.transfer.
+  - source: "Fink (2007) Theorem 1 (strong K_{2^n} form, see Fink-Mutze 2025 Theorem 2): every perfect matching of K(Q_n) (n >= 2) extends to a Hamiltonian cycle whose other edges lie in Q_n"
+    lean: RuskeySavage.ruskey_savage.variants.perfect_complete
+    module: Solution
+    status: proved
+    note: >-
+      Proved by induction on n >= 2 via fixed-point-free involutions mu : (Fin n -> Bool) -> (Fin n -> Bool),
+      splitting along a coordinate i_0 where mu(0)(i_0) != 0(i_0) so the cross-edge set has even
+      size 2k >= 2, partitioning the V_false alternating cycle at auxiliary edges via splitAtCross,
+      and substituting the resulting V_false segments into the V_true alternating cycle via AltCycle.ofSegs.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Frank Ruskey, Carla Savage, Germain Kreweras, and Jiří Fink.
